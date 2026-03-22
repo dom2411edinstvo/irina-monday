@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Твой личный рассвет</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { height: 100%; overflow: hidden; font-family: 'Georgia', serif; }
+        
+        .night {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            transition: background 12s ease;
+        }
+        .dawn {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            transition: background 12s ease;
+        }
+        .morning {
+            background: linear-gradient(to top, #87CEEB 0%, #98D8C8 50%, #F7DC6F 100%);
+        }
+
+        #sun {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #ffd700, #ff8c00);
+            border-radius: 50%;
+            bottom: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 100px #ff8c00;
+            transition: bottom 12s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        #start {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        #start h1 {
+            font-size: 42px;
+            color: #fff;
+            text-shadow: 0 0 20px #ff00aa;
+            margin-bottom: 30px;
+        }
+
+        .heart-pulse {
+            font-size: 120px;
+            animation: pulse 1.8s infinite;
+            color: #ff0066;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        #content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #333;
+            max-width: 90%;
+            opacity: 0;
+            transition: opacity 3s ease;
+            padding: 20px;
+        }
+
+        #content h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #d62828;
+        }
+
+        #content p {
+            font-size: 22px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        #content .signature {
+            margin-top: 40px;
+            text-align: right;
+            font-style: italic;
+            font-size: 20px;
+            color: #666;
+        }
+
+        .heart-fall {
+            position: absolute;
+            font-size: 30px;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        @media (max-width: 768px) {
+            #start h1 { font-size: 28px; }
+            .heart-pulse { font-size: 80px; }
+            #content h1 { font-size: 32px; }
+            #content p { font-size: 18px; }
+        }
+    </style>
+</head>
+<body class="night">
+
+    <div id="start">
+        <h1>Ирина, это утро создано только для тебя</h1>
+        <div class="heart-pulse">❤️</div>
+        <p style="margin-top:20px; color:#ff99cc; font-size:20px;">Нажми на сердце, когда проснёшься...</p>
+    </div>
+
+    <div id="sun"></div>
+
+    <div id="content">
+        <h1>Доброе утро, милая ❤️</h1>
+        <p>Ирина, доброго утра, ласковая моя.</p>
+        <p>Я рад, что мы познакомились и общаемся. Я очень ценю, что ты именно такая, какая ты есть — благородная, светлая, нравственная, порядочная, верная, культурная, надёжная, преданная, умная, мудрая, добрая, красивая, очаровательная, осознанная, развитая, духовная, спокойная, эмоциональная, весёлая, чувственная, хладнокровная, честная, открытая, сдержанная, свободная, независимая, самодостаточная, полноценная.</p>
+        <p>Это награда и подарок — дружить близко с тобой.</p>
+        <p>Прекрасного дня и вкусных леденцов!</p>
+        <div class="signature">samadhi2411, 23.03.2026</div>
+    </div>
+
+    <script>
+        const start = document.getElementById('start');
+        const body = document.body;
+        const sun = document.getElementById('sun');
+        const content = document.getElementById('content');
+
+        const message = "Ирина, доброго утра, ласковая моя. Я рад, что мы познакомились и общаемся. Я очень ценю, что ты именно такая, какая ты есть — благородная, светлая, нравственная, порядочная, верная, культурная, надёжная, преданная, умная, мудрая, добрая, красивая, очаровательная, осознанная, развитая, духовная, спокойная, эмоциональная, весёлая, чувственная, хладнокровная, честная, открытая, сдержанная, свободная, независимая, самодостаточная, полноценная. Это награда и подарок — дружить близко с тобой. Прекрасного дня и вкусных леденцов!";
+
+        start.addEventListener('click', () => {
+            // Убираем стартовый экран
+            start.style.opacity = '0';
+            setTimeout(() => start.style.display = 'none', 1000);
+
+            // Конфетти-взрыв
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+
+            // Меняем небо
+            setTimeout(() => body.classList.replace('night', 'dawn'), 1000);
+            setTimeout(() => body.classList.replace('dawn', 'morning'), 7000);
+
+            // Поднимаем солнце
+            setTimeout(() => sun.style.bottom = '150px', 2000);
+
+            // Показываем письмо
+            setTimeout(() => content.style.opacity = '1', 8000);
+
+            // Падающие сердечки
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-fall';
+                heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💗';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 6 + 8 + 's';
+                heart.style.opacity = Math.random() * 0.8 + 0.2;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 15000);
+            }, 600);
+
+            // Голос (работает в Chrome/Edge/Safari)
+            if ('speechSynthesis' in window) {
+                setTimeout(() => {
+                    const utterance = new SpeechSynthesisUtterance(message);
+                    utterance.lang = 'ru-RU';
+                    utterance.rate = 0.85;
+                    utterance.pitch = 1.1;
+                    
+                    const voices = speechSynthesis.getVoices();
+                    const preferredVoice = voices.find(v => v.lang === 'ru-RU') || 
+                                          voices.find(v => v.lang.includes('ru'));
+                    if (preferredVoice) utterance.voice = preferredVoice;
+
+                    speechSynthesis.speak(utterance);
+                }, 3000);
+            }
+        });
+
+        // Загрузка голосов (для некоторых браузеров)
+        if ('speechSynthesis' in window) {
+            speechSynthesis.getVoices();
+        }
+    </script>
+</body>
+</html>
